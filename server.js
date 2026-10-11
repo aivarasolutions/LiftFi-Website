@@ -71,6 +71,11 @@ app.use((req, res, next) => {
     next();
 });
 
+// Retired page: send existing bookmarks and search results to the homepage.
+app.get(["/capital-structuring.html", "/capital-structuring"], (req, res) => {
+    res.redirect(301, "/");
+});
+
 app.use(express.static(path.join(__dirname), { extensions: ["html"], dotfiles: "ignore" }));
 
 // ----- Helpers -----
