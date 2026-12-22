@@ -47,6 +47,7 @@ if (process.env.NODE_ENV !== "production") {
 // Block non-public project files from being served
 const BLOCKED_PATHS = [
     /^\/server\.js$/i,
+    /^\/vercel\.json$/i,
     /^\/package(-lock)?\.json$/i,
     /^\/node_modules(\/|$)/i,
     /^\/attached_assets(\/|$)/i,

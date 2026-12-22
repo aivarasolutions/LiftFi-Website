@@ -1,0 +1,16 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/capital-structuring",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/capital-structuring.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
