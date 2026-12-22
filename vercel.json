@@ -1,7 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "installCommand": "echo 'Skipping npm install for zero-dependency static site and API'",
   "redirects": [
     {
       "source": "/capital-structuring",
