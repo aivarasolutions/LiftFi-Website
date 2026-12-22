@@ -67,7 +67,11 @@ window.addEventListener('scroll', () => {
         '.pillar',
         '.thesis-card',
         '.leadership-card',
-        '.org-node'
+        '.org-node',
+        '.home-services-card',
+        '.bs-service-card',
+        '.bs-model-card',
+        '.bs-distinction-card'
     ];
 
     const elements = Array.from(document.querySelectorAll(animatedSelectors.join(', ')));
@@ -226,6 +230,120 @@ window.addEventListener('scroll', () => {
                 + '&body=' + encodeURIComponent(bodyLines.join('\n'));
             window.location.href = mailto;
             setStatus('Your email client has been opened with your inquiry pre-filled. If it did not open, please email admin@liftfi.io directly.', 'success');
+        }
+    });
+})();
+
+// Business Services Consultation Form Handling (#consultationForm)
+(function initConsultationForm() {
+    const form = document.getElementById('consultationForm');
+    if (!form) return;
+
+    const statusEl = document.getElementById('consultFormStatus');
+    const submitBtn = document.getElementById('consultFormSubmit');
+    const serviceSelect = document.getElementById('cs-service');
+    const endpoint = (form.dataset.endpoint || '').trim();
+
+    // Allow service cards to preselect a service when clicking "Request Proposal"
+    document.querySelectorAll('[data-select-service]').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (!serviceSelect) return;
+            const targetService = link.getAttribute('data-select-service');
+            const hasOption = Array.from(serviceSelect.options).some((o) => o.value === targetService);
+            if (hasOption) serviceSelect.value = targetService;
+        });
+    });
+
+    const setStatus = (message, type) => {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.className = 'form-status' + (type ? ' ' + type : '');
+    };
+
+    const getField = (name) => form.querySelector('[name="' + name + '"]');
+
+    const validate = () => {
+        const errors = [];
+        const name = getField('name').value.trim();
+        const company = getField('company').value.trim();
+        const email = getField('email').value.trim();
+        const phone = getField('phone').value.trim();
+        const service = getField('serviceOfInterest').value;
+        const message = getField('message').value.trim();
+
+        if (name.length < 2) errors.push('Please enter your full name.');
+        if (company.length < 2) errors.push('Please enter your company name.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email address.');
+        if (phone.length < 7) errors.push('Please enter a valid phone number.');
+        if (!service) errors.push('Please select a service of interest.');
+        if (message.length < 10) errors.push('Please provide a brief project description (at least 10 characters).');
+        return errors;
+    };
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const errors = validate();
+        if (errors.length) {
+            setStatus(errors[0], 'error');
+            return;
+        }
+
+        const honeypot = getField('website');
+        const payload = {
+            name: getField('name').value.trim(),
+            company: getField('company').value.trim(),
+            email: getField('email').value.trim(),
+            phone: getField('phone').value.trim(),
+            serviceOfInterest: getField('serviceOfInterest').value,
+            inquiryType: 'Business Consulting — ' + getField('serviceOfInterest').value,
+            message: getField('message').value.trim(),
+            website: honeypot ? honeypot.value : '',
+            source: 'liftfi.io business services consultation form (' + window.location.pathname + ')'
+        };
+
+        if (endpoint) {
+            try {
+                submitBtn.disabled = true;
+                setStatus('Submitting your consultation request…', 'pending');
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    let serverMessage = '';
+                    try {
+                        const data = await res.json();
+                        if (data && data.error) serverMessage = data.error;
+                    } catch (parseErr) { /* fall through */ }
+                    throw new Error(serverMessage || ('Request failed with status ' + res.status));
+                }
+                setStatus('Thank you. Your consultation request has been received. Our team will review your project details and follow up with next steps.', 'success');
+                form.reset();
+            } catch (err) {
+                setStatus(err.message && err.message.indexOf('Request failed') === -1 && err.message.indexOf('fetch') === -1
+                    ? err.message
+                    : 'Something went wrong while submitting your request. Please try again or contact admin@liftfi.io.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        } else {
+            const subject = 'Lift Fi Consultation Request — ' + payload.serviceOfInterest;
+            const bodyLines = [
+                'Full Name: ' + payload.name,
+                'Company: ' + payload.company,
+                'Email: ' + payload.email,
+                'Phone: ' + payload.phone,
+                'Service of Interest: ' + payload.serviceOfInterest,
+                '',
+                payload.message
+            ];
+            window.location.href = 'mailto:admin@liftfi.io?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyLines.join('\n'));
+            setStatus('Your email client has been opened with your consultation request pre-filled. If it did not open, please email admin@liftfi.io directly.', 'success');
         }
     });
 })();

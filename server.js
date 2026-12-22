@@ -142,8 +142,10 @@ async function sendEmail(payload) {
 function internalEmail(fields) {
     const rows = [
         ["Name", fields.name],
+        ...(fields.company ? [["Company", fields.company]] : []),
         ["Email", fields.email],
         ["Phone", fields.phone || "—"],
+        ...(fields.serviceOfInterest ? [["Service of Interest", fields.serviceOfInterest]] : []),
         ["Inquiry Type", fields.inquiryType || "—"],
         ["Message", fields.message],
         ["Source", fields.source || "liftfi.io contact form"],
@@ -205,15 +207,24 @@ function internalEmail(fields) {
 
 function confirmationEmail(fields) {
     const firstName = stripNewlines(fields.name).split(/\s+/)[0] || "there";
+    const isConsulting = Boolean(fields.serviceOfInterest);
+
+    const introLine = isConsulting
+        ? "We received your business management and consulting inquiry and our team will review your project details shortly. Lift Financial Holdings LLC provides fee-based business management, administrative consulting, and operational support services (NAICS 541611) alongside its private holding company operations."
+        : "We received your inquiry and our team will review it shortly. Lift Fi is focused on building, acquiring, and scaling cash-flowing businesses through structure, discipline, and long-term ownership.";
+
+    const followUpLine = isConsulting
+        ? "We will follow up to discuss your scope, engagement model, and next steps toward a customized proposal."
+        : "If your message is related to partnerships, investment interest, acquisitions, or business opportunities, we'll follow up with the appropriate next steps.";
 
     const text = [
         `Hi ${firstName},`,
         "",
         "Thank you for contacting Lift Fi.",
         "",
-        "We received your inquiry and our team will review it shortly. Lift Fi is focused on building, acquiring, and scaling cash-flowing businesses through structure, discipline, and long-term ownership.",
+        introLine,
         "",
-        "If your message is related to partnerships, investment interest, acquisitions, or business opportunities, we'll follow up with the appropriate next steps.",
+        followUpLine,
         "",
         `You can reply directly to this email or contact us at ${PUBLIC_EMAIL}.`,
         "",
@@ -241,8 +252,8 @@ function confirmationEmail(fields) {
                     <td style="background-color:#FFFFFF;padding:32px 32px 24px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.7;color:${CHARCOAL};">
                         <p style="margin:0 0 16px;">Hi ${escapeHtml(firstName)},</p>
                         <p style="margin:0 0 16px;">Thank you for contacting Lift Fi.</p>
-                        <p style="margin:0 0 16px;">We received your inquiry and our team will review it shortly. Lift Fi is focused on building, acquiring, and scaling cash-flowing businesses through structure, discipline, and long-term ownership.</p>
-                        <p style="margin:0 0 16px;">If your message is related to partnerships, investment interest, acquisitions, or business opportunities, we&rsquo;ll follow up with the appropriate next steps.</p>
+                        <p style="margin:0 0 16px;">${escapeHtml(introLine)}</p>
+                        <p style="margin:0 0 16px;">${escapeHtml(followUpLine)}</p>
                         <p style="margin:0 0 24px;">You can reply directly to this email or contact us at <a href="mailto:${PUBLIC_EMAIL}" style="color:${GOLD};text-decoration:none;">${PUBLIC_EMAIL}</a>.</p>
                         <p style="margin:0;">Best,<br>
                         <span style="font-family:Georgia,'Times New Roman',serif;font-size:17px;color:${BLACK};">Lift Fi</span><br>
@@ -586,9 +597,11 @@ app.post("/api/contact", async (req, res) => {
         }
 
         const name = stripNewlines(body.name).slice(0, 200);
+        const company = stripNewlines(body.company).slice(0, 200);
         const email = stripNewlines(body.email).slice(0, 320);
         const phone = stripNewlines(body.phone).slice(0, 50);
-        const inquiryType = stripNewlines(body.inquiryType).slice(0, 100);
+        const serviceOfInterest = stripNewlines(body.serviceOfInterest).slice(0, 150);
+        const inquiryType = stripNewlines(body.inquiryType).slice(0, 100) || (serviceOfInterest ? "Business Consulting" : "");
         const message = String(body.message || "").trim().slice(0, 5000);
         const source = stripNewlines(body.source).slice(0, 200) || "liftfi.io contact form";
 
@@ -607,15 +620,16 @@ app.post("/api/contact", async (req, res) => {
             timeStyle: "short",
         }) + " (Central Time)";
 
-        const fields = { name, email, phone, inquiryType, message, source, timestamp };
+        const fields = { name, company, email, phone, serviceOfInterest, inquiryType, message, source, timestamp };
 
         // 1) Internal admin notification (reply-to: the lead's email)
         const internal = internalEmail(fields);
+        const subjectPrefix = serviceOfInterest ? "New Lift Fi Consultation Request" : "New Lift Fi Inquiry";
         await sendEmail({
             from: FROM_EMAIL,
             to: ADMIN_EMAILS,
             reply_to: email,
-            subject: `New Lift Fi Inquiry — ${name}`,
+            subject: `${subjectPrefix} — ${name}`,
             html: internal.html,
             text: internal.text,
         });
