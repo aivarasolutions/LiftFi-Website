@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "installCommand": "true",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 15
+    }
+  },
   "redirects": [
     {
       "source": "/capital-structuring",
