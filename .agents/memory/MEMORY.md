@@ -3,3 +3,4 @@
 - [Print-ready PDF from HTML pages](pdf-from-html.md) — committed PDFs go stale; regen after page edits; print media queries can collapse slide grids.
 - [Section QA via anchor screenshots](section-qa-screenshots.md) — use ?qa=N#section-id; presentation slides must be QA'd via PDF pages, not anchors.
 - [Access-code-gated page pattern](admin-gated-pages.md) — gated UIs must boot through an auth-required read endpoint; token presence in sessionStorage is not auth.
+- [Vercel production hosting for www.liftfi.io](vercel-production-routing.md) — production deploys from GitHub origin/main to Vercel; mirror clean URLs and redirects in vercel.json alongside server.js.
