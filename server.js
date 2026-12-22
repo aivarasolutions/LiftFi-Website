@@ -48,6 +48,7 @@ if (process.env.NODE_ENV !== "production") {
 const BLOCKED_PATHS = [
     /^\/server\.js$/i,
     /^\/vercel\.json$/i,
+    /^\/api\/.*\.js$/i,
     /^\/package(-lock)?\.json$/i,
     /^\/node_modules(\/|$)/i,
     /^\/attached_assets(\/|$)/i,
