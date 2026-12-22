@@ -71,7 +71,8 @@ window.addEventListener('scroll', () => {
         '.home-services-card',
         '.bs-service-card',
         '.bs-model-card',
-        '.bs-distinction-card'
+        '.bs-distinction-card',
+        '.process-step'
     ];
 
     const elements = Array.from(document.querySelectorAll(animatedSelectors.join(', ')));
@@ -234,14 +235,14 @@ window.addEventListener('scroll', () => {
     });
 })();
 
-// Business Services Consultation Form Handling (#consultationForm)
+// Business Services Consultation Form Handling (#consultationForm and #homeConsultationForm)
 (function initConsultationForm() {
-    const form = document.getElementById('consultationForm');
+    const form = document.getElementById('consultationForm') || document.getElementById('homeConsultationForm');
     if (!form) return;
 
-    const statusEl = document.getElementById('consultFormStatus');
-    const submitBtn = document.getElementById('consultFormSubmit');
-    const serviceSelect = document.getElementById('cs-service');
+    const statusEl = document.getElementById('consultFormStatus') || form.querySelector('.form-status');
+    const submitBtn = document.getElementById('consultFormSubmit') || form.querySelector('button[type="submit"]');
+    const serviceSelect = form.querySelector('[name="serviceOfInterest"]');
     const endpoint = (form.dataset.endpoint || '').trim();
 
     // Allow service cards to preselect a service when clicking "Request Proposal"

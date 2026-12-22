@@ -3206,3 +3206,181 @@ section {
         grid-template-columns: 1fr;
     }
 }
+
+/* ============================
+   Consulting Process Flow & Corporate Overview
+   ============================ */
+.process-section {
+    background: var(--black);
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+    position: relative;
+}
+
+.process-step {
+    background: var(--charcoal);
+    border: 1px solid var(--border-dark);
+    border-top: 2px solid var(--gold);
+    border-radius: var(--border-radius);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.process-step:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-3px);
+}
+
+.process-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.process-step h3 {
+    font-size: 1.02rem;
+    margin-bottom: 8px;
+}
+
+.process-step p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.process-transparency-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+}
+
+.process-transparency-card {
+    background: rgba(201, 162, 75, 0.05);
+    border: 1px solid var(--gold-dim);
+    border-radius: var(--border-radius);
+    padding: 22px 24px;
+}
+
+.process-transparency-card h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.process-transparency-card p {
+    color: var(--text-light);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.corp-overview {
+    background: var(--black-soft);
+    border-top: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+}
+
+.corp-overview-box {
+    background: var(--charcoal);
+    border: 1px solid var(--border-dark);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--border-radius);
+    padding: 40px 38px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.corp-overview-copy h3 {
+    font-size: 1.55rem;
+    margin-bottom: 14px;
+}
+
+.corp-overview-copy p {
+    color: var(--text-light);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.corp-overview-copy p:last-child {
+    margin-bottom: 0;
+}
+
+.corp-overview-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.corp-overview-actions .cta-primary,
+.corp-overview-actions .cta-secondary {
+    text-align: center;
+    width: 100%;
+}
+
+.investor-pathway-note {
+    margin-top: 22px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.investor-pathway-note strong {
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.investor-pathway-note a {
+    color: var(--gold-light);
+    text-decoration: none;
+}
+
+.investor-pathway-note a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1120px) {
+    .process-steps {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 860px) {
+    .process-transparency-grid,
+    .corp-overview-box {
+        grid-template-columns: 1fr;
+    }
+
+    .corp-overview-box {
+        padding: 28px 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+}
