@@ -404,7 +404,7 @@ app.get("/api/dataroom/content", (req, res) => {
 // ----- Financial Model & Capital Allocation (public read, admin write) -----
 const FINANCIAL_MODEL_DEFAULTS = {
     kpis: [
-        { label: "Portfolio Companies", value: "5" },
+        { label: "Portfolio Companies", value: "6" },
         { label: "Industries Served", value: "7" },
         { label: "Technology Platforms", value: "3" },
         { label: "Operating Markets", value: "4" },

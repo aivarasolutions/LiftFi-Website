@@ -1276,6 +1276,9 @@ section {
 }
 
 .card-logo.has-bg {
+    align-self: flex-start;
+    height: auto;
+    max-width: 100%;
     background: var(--white);
     padding: 8px 14px;
     border-radius: 6px;
@@ -3383,4 +3386,8 @@ section {
     .process-steps {
         grid-template-columns: 1fr;
     }
+}
+
+.card-logo.has-bg img {
+    max-width: 100%;
 }

@@ -48,6 +48,7 @@ Lift Financial Holdings LLC is a static website positioning the company as the p
 - New Opportunity Entertainment LLC — media, entertainment, content
 - RichAF Global — travel brand, lifestyle media
 - International Property Management — short-term rental & property services
+- United Property Pros (unitedpropertypros.com) — property maintenance & home services; a brand operated by Lift Financial Holdings LLC (per its terms)
 - Future Ventures — real estate, investments, acquisitions
 
 ## Compliance Notes

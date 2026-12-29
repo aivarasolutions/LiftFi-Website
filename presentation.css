@@ -1414,3 +1414,13 @@ body.presentation-body {
     .adm-kpi-value { width: 100px; }
     .adm-section { padding: 20px 16px; }
 }
+
+.pf-logo img.pf-logo-light {
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+@media print {
+    .pf-grid { grid-template-columns: repeat(3, 1fr); }
+}
