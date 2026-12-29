@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "kpis": [
+    {
+      "label": "Portfolio Companies",
+      "value": "6"
+    },
+    {
+      "label": "Industries Served",
+      "value": "7"
+    },
+    {
+      "label": "Technology Platforms",
+      "value": "3"
+    },
+    {
+      "label": "Operating Markets",
+      "value": "4"
+    },
+    {
+      "label": "Recurring Revenue Streams",
+      "value": "6"
+    }
+  ],
+  "allocation": [
+    {
+      "name": "Technology Development",
+      "pct": 25
+    },
+    {
+      "name": "Strategic Acquisitions",
+      "pct": 25
+    },
+    {
+      "name": "Sales & Marketing",
+      "pct": 20
+    },
+    {
+      "name": "Working Capital",
+      "pct": 15
+    },
+    {
+      "name": "Hiring & Operations",
+      "pct": 10
+    },
+    {
+      "name": "Research & Innovation",
+      "pct": 5
+    }
+  ]
+}
